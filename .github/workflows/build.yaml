@@ -10,6 +10,7 @@ jobs:
   # Linux (glibc and musl) and Windows libraries are cross-compiled with zig and xwin on one Linux runner
   native-linux-windows:
     runs-on: ubuntu-latest
+    timeout-minutes: 45 # a hung download should not run for the six hour default
     steps:
       - uses: actions/checkout@v4
 
@@ -20,6 +21,12 @@ jobs:
           tool: cargo-zigbuild,cargo-xwin
 
       - uses: Swatinem/rust-cache@v2
+
+      # cargo-xwin downloads Microsoft's Windows CRT and SDK on first use; keep them for the next run
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/cargo-xwin
+          key: cargo-xwin-${{ runner.os }}-v1
 
       - name: Rust tests
         run: cargo test
@@ -36,6 +43,7 @@ jobs:
   # macOS libraries need Apple's linker and SDK, so they are built on a macOS runner
   native-macos:
     runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -53,6 +61,7 @@ jobs:
   test-and-pack:
     needs: [native-linux-windows, native-macos]
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write # lets NuGet/login exchange the GitHub identity for a short-lived API key
