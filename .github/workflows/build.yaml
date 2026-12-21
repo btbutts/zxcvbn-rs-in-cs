@@ -1,0 +1,100 @@
+name: Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  # Linux (glibc and musl) and Windows libraries are cross-compiled with zig and xwin on one Linux runner
+  native-linux-windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mlugg/setup-zig@v2
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-zigbuild,cargo-xwin
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Rust tests
+        run: cargo test
+
+      - name: Build native libraries
+        run: cargo xtask package-native --rids linux-x64,linux-arm64,linux-musl-x64,linux-musl-arm64,win-x64,win-arm64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtimes-linux-windows
+          path: runtimes/
+          if-no-files-found: error
+
+  # macOS libraries need Apple's linker and SDK, so they are built on a macOS runner
+  native-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build native libraries
+        run: cargo xtask package-native --rids osx-arm64,osx-x64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtimes-macos
+          path: runtimes/
+          if-no-files-found: error
+
+  test-and-pack:
+    needs: [native-linux-windows, native-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: runtimes-*
+          path: runtimes
+          merge-multiple: true
+
+      - name: All eight native libraries are there
+        run: |
+          find runtimes -type f | sort
+          test "$(find runtimes -type f | wc -l)" -eq 8
+
+      - name: NuGet login (OIDC API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USERNAME }}
+
+      - name: Test
+        run: dotnet test dotnet/ZxcvbnRs.sln -c Release
+
+      # Writes the nupkg and the snupkg (symbols) to artifacts/nuget
+      - name: Pack
+        run: dotnet pack dotnet/src/ZxcvbnRs/ZxcvbnRs.csproj -c Release -o ${{ github.workspace }}/artifacts/nuget
+
+      - name: NuGet push
+        run: >
+          dotnet nuget push
+          ${{ github.workspace }}/artifacts/nuget/*.nupkg
+          --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZxcvbnRs
+          path: artifacts/nuget/*
+          if-no-files-found: error

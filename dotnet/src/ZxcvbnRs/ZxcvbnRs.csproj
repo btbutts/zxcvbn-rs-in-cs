@@ -9,7 +9,8 @@
     <Deterministic>true</Deterministic>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
-    <PackageId>zxcvbn-rs.cs</PackageId>
+    <PackageId>ZxcvbnRs</PackageId>
+    <Title>ZxcvbnRs</Title>
     <Version>0.1.0</Version>
     <Authors>btbutts</Authors>
     <Description>High-performance, Native AOT-compatible .NET wrapper around the Rust zxcvbn password strength estimator.</Description>
@@ -19,6 +20,16 @@
     <RepositoryUrl>https://github.com/btbutts/zxcvbn-rs-in-cs</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <!-- Symbols and Source Link, so nuget.org can show Source Link, Deterministic and Compiler Flags as valid -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <ItemGroup>

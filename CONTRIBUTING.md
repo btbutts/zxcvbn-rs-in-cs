@@ -1,6 +1,6 @@
 # Contributing & Build Environment Guide
 
-Because `zxcvbn-rs.cs` packages a native Rust shared library (`cdylib` via C ABI) alongside a `.NET 10` managed wrapper across **8 OS/architecture RIDs** (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`, `linux-musl-x64`, `linux-musl-arm64`, `win-x64`, `win-arm64`), full multi-platform packaging requires both the **.NET 10 SDK** and a **Rust cross-compilation toolchain**.
+Because `ZxcvbnRs` packages a native Rust shared library (`cdylib` via C ABI) alongside a `.NET 10` managed wrapper across **8 OS/architecture RIDs** (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`, `linux-musl-x64`, `linux-musl-arm64`, `win-x64`, `win-arm64`), full multi-platform packaging requires both the **.NET 10 SDK** and a **Rust cross-compilation toolchain**.
 
 If you only want to run tests on your local machine architecture, you can build just the host target (`cargo xtask package-native --host`). If you want to produce the full multi-RID NuGet package from a single machine, set up the cross-compilation tools below.
 
@@ -155,4 +155,4 @@ dotnet test dotnet/ZxcvbnRs.sln
 dotnet pack dotnet/src/ZxcvbnRs/ZxcvbnRs.csproj -c Release -o artifacts/nuget
 ```
 
-This creates `artifacts/nuget/zxcvbn-rs.cs.<version>.nupkg` bundling `lib/net10.0/ZxcvbnRs.dll` together with all packaged native binaries under `runtimes/<rid>/native/`.
+This creates `artifacts/nuget/ZxcvbnRs.<version>.nupkg` (and `ZxcvbnRs.<version>.snupkg` with the symbols) bundling `lib/net10.0/ZxcvbnRs.dll` together with all packaged native binaries under `runtimes/<rid>/native/`.
