@@ -130,6 +130,8 @@ cargo xtask package-native --rid linux-arm64
 cargo xtask package-native --rids osx-arm64,linux-x64,linux-musl-x64
 ```
 
+Windows targets are linked with `clang-cl` against Microsoft's CRT and SDK by default. Setting `XWIN_CROSS_COMPILER=clang` links with `clang` and `lld` against the much smaller pre-packaged `windows-msvc-sysroot` instead (the release workflow does this); `lld` must be installed.
+
 Valid RID values:
 `osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`, `linux-musl-x64`, `linux-musl-arm64`, `win-x64`, `win-arm64`.
 

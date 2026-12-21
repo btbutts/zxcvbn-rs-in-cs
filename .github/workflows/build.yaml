@@ -11,6 +11,8 @@ jobs:
   native-linux-windows:
     runs-on: ubuntu-latest
     timeout-minutes: 45 # a hung download should not run for the six hour default
+    env:
+      XWIN_CROSS_COMPILER: clang # link with clang and lld against windows-msvc-sysroot, not Microsoft's CRT and SDK packages
     steps:
       - uses: actions/checkout@v4
 
@@ -22,11 +24,13 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
-      # cargo-xwin downloads Microsoft's Windows CRT and SDK on first use; keep them for the next run
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/cargo-xwin
-          key: cargo-xwin-${{ runner.os }}-v1
+      # One archive of about 300 MB from GitHub (around 30 seconds). It unpacks to several GB, which is
+      # slower to restore from a cache than to download again.
+      - name: Windows sysroot
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+          cargo xwin cache windows-msvc-sysroot
 
       - name: Rust tests
         run: cargo test
