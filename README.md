@@ -1,4 +1,4 @@
-# ZxcvbnRs (`zxcvbn-rs-in-cs`)
+# ZxcvbnRsCs (`zxcvbn-rs-in-cs`)
 
 High-performance, Native AOT-compatible .NET 10 wrapper around the Rust [`zxcvbn`](https://github.com/shssoichiro/zxcvbn-rs) (`3.1.1`) password strength estimator via a minimal C ABI and source-generated `System.Text.Json`.
 
@@ -23,8 +23,14 @@ High-performance, Native AOT-compatible .NET 10 wrapper around the Rust [`zxcvbn
 
 ## Usage
 
+The NuGet package and its namespace are both **`ZxcvbnRsCs`**.
+
+```bash
+dotnet add package ZxcvbnRsCs
+```
+
 ```csharp
-using ZxcvbnRs;
+using ZxcvbnRsCs;
 
 ZxcvbnResult result = ZxcvbnEstimator.Evaluate(
     "correct horse battery staple",

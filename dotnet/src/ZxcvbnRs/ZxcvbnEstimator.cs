@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace ZxcvbnRs;
+namespace ZxcvbnRsCs;
 
 /// <summary>Evaluates password strength using the native Rust <c>zxcvbn</c> (3.1.1) library.</summary>
 public static class ZxcvbnEstimator

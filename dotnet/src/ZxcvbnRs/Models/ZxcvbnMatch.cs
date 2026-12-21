@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace ZxcvbnRs;
+namespace ZxcvbnRsCs;
 
 /// <summary>A single pattern match inside the optimal <c>zxcvbn</c> guess sequence.</summary>
 public sealed record ZxcvbnMatch

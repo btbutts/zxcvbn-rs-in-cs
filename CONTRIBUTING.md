@@ -1,6 +1,6 @@
 # Contributing & Build Environment Guide
 
-Because `ZxcvbnRs` packages a native Rust shared library (`cdylib` via C ABI) alongside a `.NET 10` managed wrapper across **8 OS/architecture RIDs** (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`, `linux-musl-x64`, `linux-musl-arm64`, `win-x64`, `win-arm64`), full multi-platform packaging requires both the **.NET 10 SDK** and a **Rust cross-compilation toolchain**.
+Because `ZxcvbnRsCs` packages a native Rust shared library (`cdylib` via C ABI) alongside a `.NET 10` managed wrapper across **8 OS/architecture RIDs** (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`, `linux-musl-x64`, `linux-musl-arm64`, `win-x64`, `win-arm64`), full multi-platform packaging requires both the **.NET 10 SDK** and a **Rust cross-compilation toolchain**.
 
 If you only want to run tests on your local machine architecture, you can build just the host target (`cargo xtask package-native --host`). If you want to produce the full multi-RID NuGet package from a single machine, set up the cross-compilation tools below.
 
@@ -12,7 +12,7 @@ If you only want to run tests on your local machine architecture, you can build 
 
 | Tool | Purpose |
 | --- | --- |
-| **.NET 10 SDK** | Compiles `ZxcvbnRs`, runs `[LibraryImport]` + `System.Text.Json` source generators, runs xUnit tests, and creates `.nupkg`. |
+| **.NET 10 SDK** | Compiles `ZxcvbnRsCs`, runs `[LibraryImport]` + `System.Text.Json` source generators, runs xUnit tests, and creates `.nupkg`. |
 | **`rustup` (with `cargo` & `rustc`)** | Manages Rust toolchains and downloads cross-compilation standard libraries (`rust-std`) via `rustup target add`. *(Standalone package-manager Rust installs such as Homebrew's single-target `rust` formula do not include `rustup` target management.)* |
 | **`zig`** | Provides bundled cross-platform C/C++ sysroots, `musl`/`glibc` headers, and LLVM `lld` linker used by `cargo-zigbuild`. |
 | **`cargo-zigbuild`** | Cross-compiles `zxcvbn_ffi` to `linux-x64`, `linux-arm64`, `linux-musl-x64`, and `linux-musl-arm64` from macOS, Linux, or Windows. |
@@ -155,4 +155,4 @@ dotnet test dotnet/ZxcvbnRs.sln
 dotnet pack dotnet/src/ZxcvbnRs/ZxcvbnRs.csproj -c Release -o artifacts/nuget
 ```
 
-This creates `artifacts/nuget/ZxcvbnRs.<version>.nupkg` (and `ZxcvbnRs.<version>.snupkg` with the symbols) bundling `lib/net10.0/ZxcvbnRs.dll` together with all packaged native binaries under `runtimes/<rid>/native/`.
+This creates `artifacts/nuget/ZxcvbnRsCs.<version>.nupkg` (and `ZxcvbnRsCs.<version>.snupkg` with the symbols) bundling `lib/net10.0/ZxcvbnRsCs.dll` together with all packaged native binaries under `runtimes/<rid>/native/`.

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace ZxcvbnRs;
+namespace ZxcvbnRsCs;
 
 /// <summary>Result of evaluating a password with the Rust <c>zxcvbn</c> estimator.</summary>
 public sealed record ZxcvbnResult

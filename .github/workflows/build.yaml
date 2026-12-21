@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   # Linux (glibc and musl) and Windows libraries are cross-compiled with zig and xwin on one Linux runner
@@ -54,6 +53,9 @@ jobs:
   test-and-pack:
     needs: [native-linux-windows, native-macos]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets NuGet/login exchange the GitHub identity for a short-lived API key
     steps:
       - uses: actions/checkout@v4
 
@@ -72,18 +74,18 @@ jobs:
           find runtimes -type f | sort
           test "$(find runtimes -type f | wc -l)" -eq 8
 
-      - name: NuGet login (OIDC API key)
-        uses: NuGet/login@v1
-        id: login
-        with:
-          user: ${{ secrets.NUGET_USERNAME }}
-
       - name: Test
         run: dotnet test dotnet/ZxcvbnRs.sln -c Release
 
       # Writes the nupkg and the snupkg (symbols) to artifacts/nuget
       - name: Pack
         run: dotnet pack dotnet/src/ZxcvbnRs/ZxcvbnRs.csproj -c Release -o ${{ github.workspace }}/artifacts/nuget
+
+      - name: NuGet login (OIDC API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USERNAME }}
 
       - name: NuGet push
         run: >
@@ -95,6 +97,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ZxcvbnRs
+          name: ZxcvbnRsCs
           path: artifacts/nuget/*
           if-no-files-found: error

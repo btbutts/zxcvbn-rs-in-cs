@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace ZxcvbnRs;
+namespace ZxcvbnRsCs;
 
 /// <summary>Estimated crack times in seconds under four standard attacker models.</summary>
 public sealed record ZxcvbnCrackTimesSeconds

@@ -9,8 +9,10 @@
     <Deterministic>true</Deterministic>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
-    <PackageId>ZxcvbnRs</PackageId>
-    <Title>ZxcvbnRs</Title>
+    <PackageId>ZxcvbnRsCs</PackageId>
+    <AssemblyName>ZxcvbnRsCs</AssemblyName>
+    <RootNamespace>ZxcvbnRsCs</RootNamespace>
+    <Title>ZxcvbnRsCs</Title>
     <Version>0.1.0</Version>
     <Authors>btbutts</Authors>
     <Description>High-performance, Native AOT-compatible .NET wrapper around the Rust zxcvbn password strength estimator.</Description>

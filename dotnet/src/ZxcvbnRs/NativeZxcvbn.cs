@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
 
-namespace ZxcvbnRs;
+namespace ZxcvbnRsCs;
 
 internal static partial class NativeZxcvbn
 {

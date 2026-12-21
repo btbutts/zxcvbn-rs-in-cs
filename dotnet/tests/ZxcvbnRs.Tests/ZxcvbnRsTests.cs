@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Xunit;
 
-namespace ZxcvbnRs.Tests;
+namespace ZxcvbnRsCs.Tests;
 
 public sealed class ZxcvbnRsTests
 {

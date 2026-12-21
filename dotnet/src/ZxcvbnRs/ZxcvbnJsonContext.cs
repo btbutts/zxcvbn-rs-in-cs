@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace ZxcvbnRs;
+namespace ZxcvbnRsCs;
 
 [JsonSerializable(typeof(ZxcvbnResult))]
 internal sealed partial class ZxcvbnJsonContext : JsonSerializerContext;

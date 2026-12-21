@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace ZxcvbnRs;
+namespace ZxcvbnRsCs;
 
 /// <summary>User-facing warning and improvement suggestions produced by <c>zxcvbn</c>.</summary>
 public sealed record ZxcvbnFeedback
