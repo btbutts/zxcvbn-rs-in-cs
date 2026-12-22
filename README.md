@@ -1,6 +1,12 @@
 # ZxcvbnRsCs (`zxcvbn-rs-in-cs`)
 
-High-performance, Native AOT-compatible .NET 10 wrapper around the Rust [`zxcvbn`](https://github.com/shssoichiro/zxcvbn-rs) (`3.1.1`) password strength estimator via a minimal C ABI and source-generated `System.Text.Json`.
+A high-performance, native AOT-compatible .NET 10 wrapper around the Rust [`zxcvbn`](https://github.com/shssoichiro/zxcvbn-rs) (`3.1.1`) password strength estimator via a minimal C ABI and source-generated `System.Text.Json`.
+
+### Credit to Upstream Authors
+[**DropBox, Inc.**](github.com/dropbox/zxcvbn)<br>
+[**Dan Wheeler**](github.com/dropbox/zxcvbn)<br>
+[**Josh Holmer**](github.com/shssoichiro/zxcvbn-rs)
+
 
 ## Architecture
 
